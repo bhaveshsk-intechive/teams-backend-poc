@@ -9,10 +9,11 @@ import re
 import os
 import logging
 
-from microsoft_teams.apps import App
+from microsoft_teams.apps import App, ActivityContext
 from microsoft_teams.devtools import DevToolsPlugin
 
-# from src.agent_client import call_api_inventory_agent  # ✅ Uses Teams client
+from microsoft_teams.api import MessageActivity, TypingActivityInput
+
 
 # Logging
 logging.basicConfig(level=logging.INFO)
@@ -46,9 +47,27 @@ async def handle_api_inventory(ctx):
         await ctx.send(f"❌ Error: {str(e)}")
 
 
+@app.on_message_pattern(re.compile(r"hello|hi"))
+async def handle_greeting(ctx: ActivityContext[MessageActivity]):
+    # Direct access: from is ChannelAccount with .name
+    user_name = getattr(ctx.activity.from_, "name", None) or "there"
+    user_properties = getattr(ctx.activity.from_, "properties", None)
+
+    print(f"user_name: {user_name}")
+    print(f"user_properties: {user_properties}")
+
+    await ctx.send(f"Hello {user_name}! How can I assist you today?")
+
+
 def main():
     asyncio.run(app.start())
 
 
 if __name__ == "__main__":
     main()
+
+
+# @app.on_message_pattern(re.compile(r"hello|hi|greetings"))
+# async def handle_greeting(ctx: ActivityContext[MessageActivity]) -> None:
+#     """Handle greeting messages."""
+#     await ctx.send("Hello! How can I assist you today?")
