@@ -1,0 +1,91 @@
+{
+  "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/v1.23/MicrosoftTeams.schema.json",
+  "version": "1.1.0",
+  "manifestVersion": "1.23",
+  "id": "b9e12aec-3498-48ac-9a9c-ccdc339e4305",
+  "name": {
+    "short": "teams-sdk-backend"
+  },
+  "developer": {
+    "name": "https://intechive.com/",
+    "websiteUrl": "https://intechive.com/",
+    "privacyUrl": "https://intechive.com/",
+    "termsOfUseUrl": "https://intechive.com/"
+  },
+  "description": {
+    "short": "Sample Python bot",
+    "full": "Sample Python bot"
+  },
+  "icons": {
+    "outline": "outline.png",
+    "color": "color.png"
+  },
+  "accentColor": "#ffffff",
+  "bots": [
+    {
+      "botId": "af00dd2d-c2dc-4578-a4c4-a91e94284068",
+      "scopes": [
+        "personal",
+        "team",
+        "groupChat"
+      ],
+      "commandLists": [
+        {
+          "commands": [
+            {
+              "title": "#answer_agent",
+              "description": "Ask Answer agent directly"
+            },
+            {
+              "title": "#api_inventory_agent ",
+              "description": "Ask API-Inventory agent directly"
+            }
+          ],
+          "scopes": [
+            "personal"
+          ]
+        },
+        {
+          "commands": [
+            {
+              "title": "#answer_agent",
+              "description": "Ask Answer agent directly"
+            },
+            {
+              "title": "#api_inventory_agent ",
+              "description": "Ask API-Inventory agent directly"
+            }
+          ],
+          "scopes": [
+            "team"
+          ]
+        },
+        {
+          "commands": [
+            {
+              "title": "#answer_agent",
+              "description": "Ask Answer agent directly"
+            },
+            {
+              "title": "#api_inventory_agent ",
+              "description": "Ask API-Inventory agent directly"
+            }
+          ],
+          "scopes": [
+            "groupChat"
+          ]
+        }
+      ],
+      "isNotificationOnly": false,
+      "supportsCalling": false,
+      "supportsVideo": false,
+      "supportsFiles": false
+    }
+  ],
+  "validDomains": [
+    "*.ngrok-free.app"
+  ],
+  "webApplicationInfo": {
+    "id": "af00dd2d-c2dc-4578-a4c4-a91e94284068"
+  }
+}
